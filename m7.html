@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M7 — بوابة الخدمة الإلكترونية الطلابية</title>
+  <meta name="description" content="M7 - منصة خدمات طلبات الطلاب (بحوث، عروض، برمجة، واجبات). منصة رسمية وفاخرة." />
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>emailjs.init("w2yjQPIR93YZpQDjt");</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap');
+    :root{
+      --gold:#d4af37;
+      --gold-2:#b98913;
+      --gold-light:#fff4d0;
+      --gold-lighter:#fffbea;
+      --dark:#2b1f00;
+      --muted:#5a4b2b;
+      --accent:#b98913;
+    }
+    html,body{height:100%;margin:0;padding:0;background:linear-gradient(180deg,var(--gold-light) 0%, var(--gold-lighter) 100%);font-family:'Cairo',sans-serif;color:var(--dark);}
+    body{display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;box-sizing:border-box;}
+
+    .wrap{
+      width:100%;
+      max-width:1180px;
+      background:linear-gradient(180deg,var(--gold-lighter),var(--gold-light));
+      border-radius:16px;
+      box-shadow:0 20px 60px rgba(212,175,55,0.25);
+      overflow:hidden;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      padding:26px 36px;
+      background:linear-gradient(90deg,var(--gold-2),var(--gold));
+      color:#fff;
+    }
+    .logo-wrap{display:flex;align-items:center;gap:14px;}
+    .logo-wrap img{width:72px;height:72px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,0.1);padding:6px;box-shadow:0 6px 18px rgba(212,175,55,0.4);}
+    .title h1{margin:0;font-size:44px;font-weight:800;color:#fff;}
+    .title p{margin:2px 0 0 0;color:#fff9;font-size:15px;opacity:0.9;}
+
+    .header-actions{margin-left:auto;text-align:left;}
+    .badge{
+      display:inline-block;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1200;font-weight:700;box-shadow:0 6px 18px rgba(212,175,55,0.35);
+      font-size:14px;
+    }
+
+    .body{
+      display:flex;gap:28px;padding:34px;
+      align-items:flex-start;
+    }
+    .col{box-sizing:border-box;}
+    .col.left{flex:0 0 58%;}
+    .col.right{flex:0 0 42%;}
+
+    .section-title{font-size:20px;color:var(--dark);margin:0 0 12px 0;font-weight:700;}
+    .cards{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+    }
+    .card{
+      background:var(--gold-lighter);
+      border-radius:12px;padding:18px 14px 22px;position:relative;
+      box-shadow:0 10px 30px rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.2);
+      transition:transform .22s,box-shadow .22s;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 18px 50px rgba(212,175,55,0.35);
+    }
+    .card .ico{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,var(--gold),var(--gold-2));
+      display:inline-flex;align-items:center;justify-content:center;color:#1a1200;font-weight:800;margin-bottom:8px;
+      box-shadow:0 6px 20px rgba(212,175,55,0.35);
+      font-size:18px;
+    }
+    .card strong{display:block;font-size:16px;margin-bottom:6px;color:var(--dark);}
+    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.4;}
+
+    .features{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+    .feat{background:var(--gold-light);padding:10px 12px;border-radius:10px;border:1px solid rgba(212,175,55,0.2);font-weight:600;color:var(--dark);font-size:14px;}
+
+    .images-row{display:flex;gap:12px;margin-top:18px}
+    .images-row img{width:100%;height:86px;object-fit:cover;border-radius:10px;box-shadow:0 8px 24px rgba(212,175,55,0.2);filter: sepia(0.5) brightness(1.1) contrast(1.2);}
+
+    .panel{
+      background:linear-gradient(180deg,var(--gold-light),var(--gold-lighter));
+      padding:20px;border-radius:12px;border:1px solid rgba(212,175,55,0.2);box-shadow:0 8px 30px rgba(212,175,55,0.2);
+    }
+    .panel h3{margin:0 0 8px 0;color:var(--dark);}
+    label{display:block;margin-top:12px;font-weight:700;color:var(--dark);font-size:14px;}
+    input,select,textarea{
+      width:100%;padding:12px;border-radius:8px;border:1px solid rgba(212,175,55,0.3);margin-top:6px;font-size:15px;background:#fff8e8;
+      color:var(--dark);
+    }
+    textarea{min-height:110px;resize:vertical;}
+    .note{font-size:13px;color:var(--muted);margin-top:10px}
+    .submit-row{margin-top:16px}
+    .btn{
+      width:100%;padding:13px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--gold),var(--gold-2));
+      font-weight:800;color:#1a1200;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(212,175,55,0.35);
+    }
+    .btn:active{transform:translateY(1px)}
+
+    #successBox{
+      display:none;margin-top:14px;padding:18px;border-radius:10px;background:linear-gradient(90deg,#fff8e1,#fff4d0);
+      border:1px solid rgba(212,175,55,0.25);color:#2b1f00;font-weight:800;text-align:center;
+      box-shadow:0 6px 18px rgba(212,175,55,0.25);
+    }
+
+    footer{padding:18px 28px;background:linear-gradient(90deg,var(--gold-2),var(--gold));color:#fff;text-align:center;font-size:14px}
+
+    @media(max-width:920px){
+      .body{flex-direction:column}
+      .col.left,.col.right{flex:1 1 100%}
+      .cards{grid-template-columns:repeat(1,1fr)}
+      .logo-wrap img{width:60px;height:60px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-wrap">
+        <img src="logo_M7.png" alt="M7 logo" onerror="this.style.display='none'">
+        <div class="title">
+          <h1>M7</h1>
+          <p>بوابة الخدمات الإلكترونية الطلابية — منصة معتمدة ومتكاملة</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge">منصة رسمية</span>
+      </div>
+    </header>
+
+    <div class="body container">
+      <div class="col left">
+        <h2 class="section-title">قائمة الخدمات التي توفرها هذه المنصة</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-book"></i></div>
+            <strong>بحوث مدرسية</strong>
+            <p>إعداد بحوث مرتبة ومراجع موثوقة — مدة الإنجاز: 1-3 أيام.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-file-powerpoint"></i></div>
+            <strong>عروض تقديمية (PowerPoint)</strong>
+            <p>تصميم شرائح احترافية جاهزة للعرض — مدة الإنجاز: 1-2 أيام.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-code"></i></div>
+            <strong>مشاريع برمجة</strong>
+            <p>تنفيذ مشاريع برمجية بسيطة ومتوسطة — مدة الإنجاز: 2-4 أيام.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-pencil"></i></div>
+            <strong>واجبات مدرسية</strong>
+            <p>حل وتنسيق الواجبات المدرسية بدقة — مدة الإنجاز: 1-2 أيام.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-file-lines"></i></div>
+            <strong>تقارير وملخصات</strong>
+            <p>تلخيص وتقارير منظمة وسهلة القراءة — مدة الإنجاز: 1-2 أيام.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><i class="fa-solid fa-star"></i></div>
+            <strong>خدمات إضافية</strong>
+            <p>تنسيق ملفات PDF/Word، تصميم سيرة ذاتية، ومساعدة مشاريع التخرج.</p>
+          </div>
+        </div>
+
+        <div class="features" aria-hidden>
+          <div class="feat">تقديم إلكتروني سهل</div>
+          <div class="feat">متابعة حالة الطلب</div>
+          <div class="feat">تواصل عبر البريد الرسمي</div>
+          <div class="feat">دعم فني وموظفون مختصون</div>
+        </div>
+
+        <div class="images-row" style="margin-top:18px">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=60" alt="طلاب">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" alt="دراسة">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=60" alt="تعليم">
+        </div>
+
+        <div style="margin-top:18px;color:var(--dark);font-size:14px">
+          <strong>التواصل عبر البريد:</strong> <span style="color:var(--gold-2);font-weight:700">mm0549830945@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="col right">
+        <div class="panel">
+          <h3>تقديم الطلب</h3>
+          <p class="note">املأ البيانات أدناه بدقة. سيتم التواصل معك عبر موظف المنصة بعد المراجعة.</p>
+          <form id="studentForm">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" name="student_name" required placeholder="مثال: محمد أحمد">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" name="student_email" required placeholder="example@gmail.com">
+            <label for="phone">رقم الجوال</label>
+            <input id="phone" name="student_phone" required placeholder="05xxxxxxxx">
+            <label for="stage">المرحلة الدراسية</label>
+            <select id="stage" name="student_stage" required>
+              <option value="">اختر المرحلة</option>
+              <option>ابتدائي</option>
+              <option>متوسط</option>
+              <option>ثانوي</option>
+            </select>
+            <label for="service">اختيار الخدمة</label>
+            <select id="service" name="student_service" required>
+              <option value="">اختر الخدمة</option>
+              <option>بحوث مدرسية</option>
+              <option>عروض تقديمية PowerPoint</option>
+              <option>مشاريع برمجة</option>
+              <option>واجبات مدرسية</option>
+              <option>تقارير وملخصات</option>
+              <option>خدمات إضافية</option>
+            </select>
+            <label for="desc">وصف المشروع / العمل</label>
+            <textarea id="desc" name="task_description" placeholder="صف المطلوب بأكبر قدر ممكن"></textarea>
+            <div class="note">ملاحظة: يتم تسليم الأعمال خلال 1-4 أيام حسب نوع الخدمة. الدفع قبل التسليم. الأسعار مخفضة حسب المشروع.</div>
+            <div class="submit-row">
+              <button class="btn" type="submit">إرسال الطلب</button>
+            </div>
+            <div id="successBox"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      منصة M7 — نظام خدمات الطلاب الرسمي. © كل الحقوق محفوظة. التواصل: mm0549830945@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const successBox = document.getElementById('successBox');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      emailjs.sendForm('service_360duq2','template_tsl4mmm', this)
+      .then(function(){
+        successBox.style.display = 'block';
+        successBox.innerHTML = `
+          <div style="font-size:20px">تم إرسال الطلب بنجاح!</div>
+          <div style="margin-top:8px">سيتم التواصل معك عبر موظف الخدمات الطلابية</div>
+          <div style="margin-top:8px;color: var(--gold-2);font-weight:700">شكراً لكم على تواصلكم معنا</div>
+        `;
+        form.style.display = 'none';
+        successBox.scrollIntoView({behavior:'smooth'});
+      }, function(err){
+        alert('حدث خطأ أثناء الإرسال، تأكد من اتصالك بالإنترنت وحاول مرة أخرى.');
+        console.error(err);
+      });
+      form.reset();
+    });
+  </script>
+</body>
+</html>
